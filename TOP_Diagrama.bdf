@@ -21,7 +21,7 @@ applicable agreement for further details.
 (header "graphic" (version "1.4"))
 (pin
 	(input)
-	(rect 176 136 352 152)
+	(rect 104 184 280 200)
 	(text "INPUT" (rect 133 0 161 10)(font "Arial" (font_size 6)))
 	(text "pin_name1" (rect 9 0 62 12)(font "Arial" ))
 	(pt 176 8)
@@ -34,4 +34,23 @@ applicable agreement for further details.
 		(line (pt 117 12)(pt 121 8))
 	)
 	(text "VCC" (rect 136 7 156 17)(font "Arial" (font_size 6)))
+)
+(symbol
+	(rect 304 160 464 240)
+	(text "jogo_da_forca_TAED" (rect 5 0 108 12)(font "Arial" ))
+	(text "inst" (rect 8 64 25 76)(font "Arial" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clock_50MHz" (rect 0 0 64 12)(font "Arial" ))
+		(text "clock_50MHz" (rect 21 27 85 39)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(drawing
+		(rectangle (rect 16 16 144 64))
+	)
+)
+(connector
+	(pt 280 192)
+	(pt 304 192)
 )
