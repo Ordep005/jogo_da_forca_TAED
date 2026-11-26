@@ -1,0 +1,23 @@
+# Pastas geradas pelo Quartus II e ModelSim
+db/
+incremental_db/
+output_files/
+simulation/
+greybox_tmp/
+hc_output/
+
+# Arquivos temporários e binários de compilação
+*.rpt
+*.chg
+*.htm
+*.eqn
+*.pin
+*.sof
+*.pof
+*.jdi
+*.smsg
+*.summary
+*.done
+*.qws
+*.bak
+*.orig
