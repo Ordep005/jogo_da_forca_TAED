@@ -38,5 +38,15 @@ package pacote_forca is
     constant COD_BACKSPACE : std_logic_vector(4 downto 0) := "11011"; -- 27
     constant COD_ENTER     : std_logic_vector(4 downto 0) := "11100"; -- 28
     constant COD_VAZIO     : std_logic_vector(4 downto 0) := "11111"; -- 31
+	 
+	 
+-- =========================================================================
+    -- 2. ESTADOS DO JOGO (3 bits)
+    -- =========================================================================
+    constant EST_MENU    : std_logic_vector(2 downto 0) := "000";
+    constant EST_DIGITAR : std_logic_vector(2 downto 0) := "001";
+    constant EST_JOGANDO : std_logic_vector(2 downto 0) := "010";
+    constant EST_VITORIA : std_logic_vector(2 downto 0) := "011";
+    constant EST_DERROTA : std_logic_vector(2 downto 0) := "100";
 
 end package pacote_forca;
