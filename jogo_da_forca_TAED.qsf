@@ -51,4 +51,8 @@ set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
 set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
 set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
 set_global_assignment -name VHDL_FILE debounce_chaves.vhd
+set_global_assignment -name VHDL_FILE Controle.vhd
+set_global_assignment -name VHDL_FILE Gerenciador_palavra.vhd
+set_global_assignment -name VHDL_FILE erros.vhd
+set_global_assignment -name BDF_FILE cerebro.bdf
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
