@@ -32,11 +32,17 @@ end entity controlador_vga;
 architecture hardware of controlador_vga is
 
     -- =========================================================================
-    -- 1. TEMPORIZAÇÃO VGA 640x480 @ 60 Hz (Pixel Clock = 25 MHz)
+    -- 1. TEMPORIZAÇÃO VGA 640x480 @ 60 Hz (Pixel Clock = 25 MHz) E SPLASH SCREEN
     -- =========================================================================
     signal clk_25 : std_logic := '0';
     signal h_cnt  : integer range 0 to 799 := 0;
     signal v_cnt  : integer range 0 to 524 := 0;
+
+    -- Tela inicial por 5 segundos (250.000.000 ciclos @ 50 MHz)
+    -- Inicia em '0' para garantir exibição ao gravar a FPGA mesmo com power-up em '0'
+    constant TEMPO_SPLASH   : integer := 250000000;
+    signal cnt_splash       : integer range 0 to TEMPO_SPLASH := 0;
+    signal splash_concluido : std_logic := '0';
 
     -- =========================================================================
     -- 2. BUFFER LOCAL DA FRASE E CÁLCULO DE QUEBRA DE LINHA (SEM CORTAR PALAVRAS)
@@ -53,10 +59,10 @@ architecture hardware of controlador_vga is
     -- =========================================================================
     -- 3. TABELA ROM DE FONTES 8x8
     -- 0..25 = A..Z | 26 = ' ' | 27 = '_' | 28 = '>' | 29 = ':'
-    -- 30 = '!' | 31 = '/' | 32..41 = '0'..'9'
+    -- 30 = '!' | 31 = '/' | 32..41 = '0'..'9' | 42 = '-'
     -- =========================================================================
     type t_glyph is array (0 to 7) of std_logic_vector(7 downto 0);
-    type t_font_rom is array (0 to 41) of t_glyph;
+    type t_font_rom is array (0 to 42) of t_glyph;
 
     constant FONT_ROM : t_font_rom := (
         -- 0..25: A..Z
@@ -103,16 +109,43 @@ architecture hardware of controlador_vga is
         ("00111100","01100000","01111100","01100110","01100110","01100110","00111100","00000000"), -- 38: '6'
         ("01111110","00000110","00001100","00011000","00110000","00110000","00110000","00000000"), -- 39: '7'
         ("00111100","01100110","01100110","00111100","01100110","01100110","00111100","00000000"), -- 40: '8'
-        ("00111100","01100110","01100110","00111110","00000110","01100110","00111100","00000000")  -- 41: '9'
+        ("00111100","01100110","01100110","00111110","00000110","01100110","00111100","00000000"), -- 41: '9'
+        -- 42: '-'
+        ("00000000","00000000","00000000","01111110","00000000","00000000","00000000","00000000")  -- 42: '-'
     );
 
     -- =========================================================================
     -- 4. TEXTOS FIXOS DAS TELAS
     -- =========================================================================
-    type t_str16 is array (0 to 15) of integer range 0 to 41;
-    type t_str18 is array (0 to 17) of integer range 0 to 41;
-    type t_str22 is array (0 to 21) of integer range 0 to 41;
-    type t_str33 is array (0 to 32) of integer range 0 to 41;
+    type t_str9  is array (0 to 8)  of integer range 0 to 42;
+    type t_str13 is array (0 to 12) of integer range 0 to 42;
+    type t_str16 is array (0 to 15) of integer range 0 to 42;
+    type t_str17 is array (0 to 16) of integer range 0 to 42;
+    type t_str18 is array (0 to 17) of integer range 0 to 42;
+    type t_str22 is array (0 to 21) of integer range 0 to 42;
+    type t_str28 is array (0 to 27) of integer range 0 to 42;
+    type t_str31 is array (0 to 30) of integer range 0 to 42;
+    type t_str33 is array (0 to 32) of integer range 0 to 42;
+
+    -- Tela Inicial (Splash Screen - 5 segundos)
+    -- "JOGO DA FORCA" (13 chars)
+    constant SPL_TITULO  : t_str13 := (9,14,6,14,26,3,0,26,5,14,17,2,0);
+    -- "TAED 2026" (9 chars)
+    constant SPL_SUBTIT  : t_str9  := (19,0,4,3,26,34,32,34,38);
+    -- "DOUGLAS FABIANO LOPES RODRIGUES" (31 chars)
+    constant SPL_AUTOR1  : t_str31 := (
+        3,14,20,6,11,0,18,26,5,0,1,8,0,13,14,26,
+        11,14,15,4,18,26,17,14,3,17,8,6,20,4,18
+    );
+    -- "MATRICULA: 570151" (17 chars)
+    constant SPL_MAT1    : t_str17 := (12,0,19,17,8,2,20,11,0,29,26,37,39,32,33,37,33);
+    -- "PEDRO VITOR DE OLIVEIRA LINO" (28 chars)
+    constant SPL_AUTOR2  : t_str28 := (
+        15,4,3,17,14,26,21,8,19,14,17,26,3,4,26,
+        14,11,8,21,4,8,17,0,26,11,8,13,14
+    );
+    -- "MATRICULA: 565673" (17 chars)
+    constant SPL_MAT2    : t_str17 := (12,0,19,17,8,2,20,11,0,29,26,37,38,37,38,39,35);
 
     -- Títulos dinâmicos do topo (16 caracteres)
     constant HDR_MENU    : t_str16 := (26,12,4,13,20,26,15,17,8,13,2,8,15,0,11,26); -- " MENU PRINCIPAL "
@@ -141,14 +174,31 @@ architecture hardware of controlador_vga is
 begin
 
     -- =========================================================================
-    -- 1. DIVISOR DE CLOCK 50 MHz -> 25 MHz
+    -- 1. DIVISOR DE CLOCK 50 MHz -> 25 MHz (CONTÍNUO, SEM RESET)
+    -- =========================================================================
+    process(clk)
+    begin
+        if rising_edge(clk) then
+            clk_25 <= not clk_25;
+        end if;
+    end process;
+
+    -- =========================================================================
+    -- 1B. TEMPORIZADOR DA TELA INICIAL (5 SEGUNDOS AO LIGAR / RESET)
     -- =========================================================================
     process(clk, rst)
     begin
         if rst = '1' then
-            clk_25 <= '0';
+            cnt_splash       <= 0;
+            splash_concluido <= '0';
         elsif rising_edge(clk) then
-            clk_25 <= not clk_25;
+            if splash_concluido = '0' then
+                if cnt_splash < TEMPO_SPLASH - 1 then
+                    cnt_splash <= cnt_splash + 1;
+                else
+                    splash_concluido <= '1';
+                end if;
+            end if;
         end if;
     end process;
 
@@ -169,7 +219,6 @@ begin
             if scan_idx = 31 then
                 scan_idx <= 0;
 
-                -- Calcula a divisão entre Linha 1 e Linha 2 ao fim de cada varredura
                 tam_v := to_integer(unsigned(tam_palavra));
                 if tam_v <= 16 then
                     len1   <= tam_v;
@@ -205,14 +254,11 @@ begin
     end process;
 
     -- =========================================================================
-    -- 3. CONTADORES DE VARREDURA VGA 640x480 @ 60 Hz
+    -- 3. CONTADORES DE VARREDURA VGA 640x480 @ 60 Hz (CONTÍNUOS, SEM RESET)
     -- =========================================================================
-    process(clk_25, rst)
+    process(clk_25)
     begin
-        if rst = '1' then
-            h_cnt <= 0;
-            v_cnt <= 0;
-        elsif rising_edge(clk_25) then
+        if rising_edge(clk_25) then
             if h_cnt = 799 then
                 h_cnt <= 0;
                 if v_cnt = 524 then
@@ -232,9 +278,9 @@ begin
     -- =========================================================================
     -- 4. RENDERIZAÇÃO DAS TELAS (PIXEL A PIXEL)
     -- =========================================================================
-    process(h_cnt, v_cnt, estado, opcao_menu, tam_palavra, erros, letras_usadas, buf_char, buf_vis, len1, start2, len2)
+    process(h_cnt, v_cnt, splash_concluido, estado, opcao_menu, tam_palavra, erros, letras_usadas, buf_char, buf_vis, len1, start2, len2)
         variable r, g, b      : std_logic_vector(3 downto 0);
-        variable char_code    : integer range 0 to 41;
+        variable char_code    : integer range 0 to 42;
         variable gx, gy       : integer range 0 to 7;
         variable pos_c        : integer range 0 to 32;
         variable tam_int      : integer range 0 to 32;
@@ -249,6 +295,85 @@ begin
 
         if (h_cnt >= 640) or (v_cnt >= 480) then
             r := "0000"; g := "0000"; b := "0000";
+
+        -- ---------------------------------------------------------------------
+        -- TELA INICIAL (SPLASH SCREEN - 5 SEGUNDOS)
+        -- Apenas divisões por potências de 2 (32, 16, 4, 2)
+        -- ---------------------------------------------------------------------
+        elsif splash_concluido = '0' then
+            char_code := 26;
+
+            -- Título linha 1: "JOGO DA FORCA" (Escala 4x: 13x32 = 416 px -> X=112..527, Y=85..116)
+            if (v_cnt >= 85 and v_cnt < 117) and (h_cnt >= 112 and h_cnt < 528) then
+                pos_c     := (h_cnt - 112) / 32;
+                gx        := ((h_cnt - 112) mod 32) / 4;
+                gy        := (v_cnt - 85) / 4;
+                char_code := SPL_TITULO(pos_c);
+                if FONT_ROM(char_code)(gy)(7 - gx) = '1' then
+                    r := "1111"; g := "1101"; b := "0010"; -- Amarelo ouro
+                end if;
+            end if;
+
+            -- Título linha 2: "TAED 2026" (Escala 4x: 9x32 = 288 px -> X=176..463, Y=135..166)
+            if (v_cnt >= 135 and v_cnt < 167) and (h_cnt >= 176 and h_cnt < 464) then
+                pos_c     := (h_cnt - 176) / 32;
+                gx        := ((h_cnt - 176) mod 32) / 4;
+                gy        := (v_cnt - 135) / 4;
+                char_code := SPL_SUBTIT(pos_c);
+                if FONT_ROM(char_code)(gy)(7 - gx) = '1' then
+                    r := "0101"; g := "1110"; b := "1111"; -- Ciano vivo
+                end if;
+            end if;
+
+            -- Linha divisória
+            if (v_cnt >= 190 and v_cnt <= 192) and (h_cnt >= 60 and h_cnt < 580) then
+                r := "0100"; g := "0110"; b := "1010";
+            end if;
+
+            -- Autor 1: "DOUGLAS FABIANO LOPES RODRIGUES" (Escala 2x: 31x16 = 496 px -> X=72..567, Y=235..250)
+            if (v_cnt >= 235 and v_cnt < 251) and (h_cnt >= 72 and h_cnt < 568) then
+                pos_c     := (h_cnt - 72) / 16;
+                gx        := ((h_cnt - 72) mod 16) / 2;
+                gy        := (v_cnt - 235) / 2;
+                char_code := SPL_AUTOR1(pos_c);
+                if FONT_ROM(char_code)(gy)(7 - gx) = '1' then
+                    r := "1111"; g := "1111"; b := "1111"; -- Branco
+                end if;
+            end if;
+
+            -- Matrícula 1: "MATRICULA: 570151" (Escala 2x: 17x16 = 272 px -> X=184..455, Y=260..275)
+            if (v_cnt >= 260 and v_cnt < 276) and (h_cnt >= 184 and h_cnt < 456) then
+                pos_c     := (h_cnt - 184) / 16;
+                gx        := ((h_cnt - 184) mod 16) / 2;
+                gy        := (v_cnt - 260) / 2;
+                char_code := SPL_MAT1(pos_c);
+                if FONT_ROM(char_code)(gy)(7 - gx) = '1' then
+                    r := "1001"; g := "1100"; b := "1111"; -- Azul claro
+                end if;
+            end if;
+
+            -- Autor 2: "PEDRO VITOR DE OLIVEIRA LINO" (Escala 2x: 28x16 = 448 px -> X=96..543, Y=325..340)
+            if (v_cnt >= 325 and v_cnt < 341) and (h_cnt >= 96 and h_cnt < 544) then
+                pos_c     := (h_cnt - 96) / 16;
+                gx        := ((h_cnt - 96) mod 16) / 2;
+                gy        := (v_cnt - 325) / 2;
+                char_code := SPL_AUTOR2(pos_c);
+                if FONT_ROM(char_code)(gy)(7 - gx) = '1' then
+                    r := "1111"; g := "1111"; b := "1111"; -- Branco
+                end if;
+            end if;
+
+            -- Matrícula 2: "MATRICULA: 565673" (Escala 2x: 17x16 = 272 px -> X=184..455, Y=350..365)
+            if (v_cnt >= 350 and v_cnt < 366) and (h_cnt >= 184 and h_cnt < 456) then
+                pos_c     := (h_cnt - 184) / 16;
+                gx        := ((h_cnt - 184) mod 16) / 2;
+                gy        := (v_cnt - 350) / 2;
+                char_code := SPL_MAT2(pos_c);
+                if FONT_ROM(char_code)(gy)(7 - gx) = '1' then
+                    r := "1001"; g := "1100"; b := "1111"; -- Azul claro
+                end if;
+            end if;
+
         else
             tam_int     := to_integer(unsigned(tam_palavra));
             erros_int   := to_integer(unsigned(erros));
@@ -335,7 +460,7 @@ begin
                     end if;
                 end if;
 
-                -- Rodapé do Menu (sem reset): "W/S MUDA  ENTER OK" (Escala 2x)
+                -- Rodapé do Menu: "W/S MUDA  ENTER OK" (Escala 2x)
                 if (v_cnt >= 420 and v_cnt < 436) and (h_cnt >= 144 and h_cnt < 496) then
                     pos_c     := (h_cnt - 144) / 16;
                     gx        := ((h_cnt - 144) mod 16) / 2;

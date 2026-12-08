@@ -342,119 +342,6 @@ applicable agreement for further details.
 	)
 )
 (symbol
-	(rect 1536 184 1768 392)
-	(text "controlador_vga" (rect 5 0 94 12)(font "Arial" ))
-	(text "inst11" (rect 8 192 43 204)(font "Arial" ))
-	(port
-		(pt 0 32)
-		(input)
-		(text "clk" (rect 0 0 18 12)(font "Arial" ))
-		(text "clk" (rect 21 27 39 39)(font "Arial" ))
-		(line (pt 0 32)(pt 16 32))
-	)
-	(port
-		(pt 0 48)
-		(input)
-		(text "rst" (rect 0 0 16 12)(font "Arial" ))
-		(text "rst" (rect 21 43 37 55)(font "Arial" ))
-		(line (pt 0 48)(pt 16 48))
-	)
-	(port
-		(pt 0 64)
-		(input)
-		(text "vga_char[4..0]" (rect 0 0 80 12)(font "Arial" ))
-		(text "vga_char[4..0]" (rect 21 59 101 71)(font "Arial" ))
-		(line (pt 0 64)(pt 16 64)(line_width 3))
-	)
-	(port
-		(pt 0 80)
-		(input)
-		(text "vga_visivel" (rect 0 0 61 12)(font "Arial" ))
-		(text "vga_visivel" (rect 21 75 82 87)(font "Arial" ))
-		(line (pt 0 80)(pt 16 80))
-	)
-	(port
-		(pt 0 96)
-		(input)
-		(text "tam_palavra[5..0]" (rect 0 0 99 12)(font "Arial" ))
-		(text "tam_palavra[5..0]" (rect 21 91 120 103)(font "Arial" ))
-		(line (pt 0 96)(pt 16 96)(line_width 3))
-	)
-	(port
-		(pt 0 112)
-		(input)
-		(text "estado[2..0]" (rect 0 0 67 12)(font "Arial" ))
-		(text "estado[2..0]" (rect 21 107 88 119)(font "Arial" ))
-		(line (pt 0 112)(pt 16 112)(line_width 3))
-	)
-	(port
-		(pt 0 128)
-		(input)
-		(text "opcao_menu" (rect 0 0 71 12)(font "Arial" ))
-		(text "opcao_menu" (rect 21 123 92 135)(font "Arial" ))
-		(line (pt 0 128)(pt 16 128))
-	)
-	(port
-		(pt 0 144)
-		(input)
-		(text "erros[2..0]" (rect 0 0 57 12)(font "Arial" ))
-		(text "erros[2..0]" (rect 21 139 78 151)(font "Arial" ))
-		(line (pt 0 144)(pt 16 144)(line_width 3))
-	)
-	(port
-		(pt 0 160)
-		(input)
-		(text "letras_usadas[25..0]" (rect 0 0 112 12)(font "Arial" ))
-		(text "letras_usadas[25..0]" (rect 21 155 133 167)(font "Arial" ))
-		(line (pt 0 160)(pt 16 160)(line_width 3))
-	)
-	(port
-		(pt 232 32)
-		(output)
-		(text "vga_idx[4..0]" (rect 0 0 71 12)(font "Arial" ))
-		(text "vga_idx[4..0]" (rect 157 27 228 39)(font "Arial" ))
-		(line (pt 232 32)(pt 216 32)(line_width 3))
-	)
-	(port
-		(pt 232 48)
-		(output)
-		(text "vga_hs" (rect 0 0 40 12)(font "Arial" ))
-		(text "vga_hs" (rect 181 43 221 55)(font "Arial" ))
-		(line (pt 232 48)(pt 216 48))
-	)
-	(port
-		(pt 232 64)
-		(output)
-		(text "vga_vs" (rect 0 0 40 12)(font "Arial" ))
-		(text "vga_vs" (rect 180 59 220 71)(font "Arial" ))
-		(line (pt 232 64)(pt 216 64))
-	)
-	(port
-		(pt 232 80)
-		(output)
-		(text "vga_r[3..0]" (rect 0 0 60 12)(font "Arial" ))
-		(text "vga_r[3..0]" (rect 166 75 226 87)(font "Arial" ))
-		(line (pt 232 80)(pt 216 80)(line_width 3))
-	)
-	(port
-		(pt 232 96)
-		(output)
-		(text "vga_g[3..0]" (rect 0 0 62 12)(font "Arial" ))
-		(text "vga_g[3..0]" (rect 164 91 226 103)(font "Arial" ))
-		(line (pt 232 96)(pt 216 96)(line_width 3))
-	)
-	(port
-		(pt 232 112)
-		(output)
-		(text "vga_b[3..0]" (rect 0 0 62 12)(font "Arial" ))
-		(text "vga_b[3..0]" (rect 164 107 226 119)(font "Arial" ))
-		(line (pt 232 112)(pt 216 112)(line_width 3))
-	)
-	(drawing
-		(rectangle (rect 16 16 216 192))
-	)
-)
-(symbol
 	(rect 1184 208 1464 368)
 	(text "cerebro" (rect 5 0 54 13)(font "Arial" (font_size 8)))
 	(text "inst10" (rect 8 144 43 156)(font "Arial" ))
@@ -627,8 +514,8 @@ applicable agreement for further details.
 )
 (symbol
 	(rect 1664 0 1832 144)
-	(text "display_spi" (rect 5 0 66 12)(font "Arial" ))
-	(text "inst4" (rect 8 128 36 140)(font "Arial" ))
+	(text "display_spi2" (rect 5 0 72 12)(font "Arial" ))
+	(text "inst3" (rect 8 128 36 140)(font "Arial" ))
 	(port
 		(pt 0 32)
 		(input)
@@ -696,6 +583,119 @@ applicable agreement for further details.
 		(rectangle (rect 16 16 152 128))
 	)
 )
+(symbol
+	(rect 1536 208 1768 416)
+	(text "controlador_vga" (rect 5 0 94 12)(font "Arial" ))
+	(text "inst1" (rect 8 192 36 204)(font "Arial" ))
+	(port
+		(pt 0 32)
+		(input)
+		(text "clk" (rect 0 0 18 12)(font "Arial" ))
+		(text "clk" (rect 21 27 39 39)(font "Arial" ))
+		(line (pt 0 32)(pt 16 32))
+	)
+	(port
+		(pt 0 48)
+		(input)
+		(text "rst" (rect 0 0 16 12)(font "Arial" ))
+		(text "rst" (rect 21 43 37 55)(font "Arial" ))
+		(line (pt 0 48)(pt 16 48))
+	)
+	(port
+		(pt 0 64)
+		(input)
+		(text "vga_char[4..0]" (rect 0 0 80 12)(font "Arial" ))
+		(text "vga_char[4..0]" (rect 21 59 101 71)(font "Arial" ))
+		(line (pt 0 64)(pt 16 64)(line_width 3))
+	)
+	(port
+		(pt 0 80)
+		(input)
+		(text "vga_visivel" (rect 0 0 61 12)(font "Arial" ))
+		(text "vga_visivel" (rect 21 75 82 87)(font "Arial" ))
+		(line (pt 0 80)(pt 16 80))
+	)
+	(port
+		(pt 0 96)
+		(input)
+		(text "tam_palavra[5..0]" (rect 0 0 99 12)(font "Arial" ))
+		(text "tam_palavra[5..0]" (rect 21 91 120 103)(font "Arial" ))
+		(line (pt 0 96)(pt 16 96)(line_width 3))
+	)
+	(port
+		(pt 0 112)
+		(input)
+		(text "estado[2..0]" (rect 0 0 67 12)(font "Arial" ))
+		(text "estado[2..0]" (rect 21 107 88 119)(font "Arial" ))
+		(line (pt 0 112)(pt 16 112)(line_width 3))
+	)
+	(port
+		(pt 0 128)
+		(input)
+		(text "opcao_menu" (rect 0 0 71 12)(font "Arial" ))
+		(text "opcao_menu" (rect 21 123 92 135)(font "Arial" ))
+		(line (pt 0 128)(pt 16 128))
+	)
+	(port
+		(pt 0 144)
+		(input)
+		(text "erros[2..0]" (rect 0 0 57 12)(font "Arial" ))
+		(text "erros[2..0]" (rect 21 139 78 151)(font "Arial" ))
+		(line (pt 0 144)(pt 16 144)(line_width 3))
+	)
+	(port
+		(pt 0 160)
+		(input)
+		(text "letras_usadas[25..0]" (rect 0 0 112 12)(font "Arial" ))
+		(text "letras_usadas[25..0]" (rect 21 155 133 167)(font "Arial" ))
+		(line (pt 0 160)(pt 16 160)(line_width 3))
+	)
+	(port
+		(pt 232 32)
+		(output)
+		(text "vga_idx[4..0]" (rect 0 0 71 12)(font "Arial" ))
+		(text "vga_idx[4..0]" (rect 151 27 222 39)(font "Arial" ))
+		(line (pt 232 32)(pt 216 32)(line_width 3))
+	)
+	(port
+		(pt 232 48)
+		(output)
+		(text "vga_hs" (rect 0 0 40 12)(font "Arial" ))
+		(text "vga_hs" (rect 178 43 218 55)(font "Arial" ))
+		(line (pt 232 48)(pt 216 48))
+	)
+	(port
+		(pt 232 64)
+		(output)
+		(text "vga_vs" (rect 0 0 40 12)(font "Arial" ))
+		(text "vga_vs" (rect 178 59 218 71)(font "Arial" ))
+		(line (pt 232 64)(pt 216 64))
+	)
+	(port
+		(pt 232 80)
+		(output)
+		(text "vga_r[3..0]" (rect 0 0 60 12)(font "Arial" ))
+		(text "vga_r[3..0]" (rect 161 75 221 87)(font "Arial" ))
+		(line (pt 232 80)(pt 216 80)(line_width 3))
+	)
+	(port
+		(pt 232 96)
+		(output)
+		(text "vga_g[3..0]" (rect 0 0 62 12)(font "Arial" ))
+		(text "vga_g[3..0]" (rect 159 91 221 103)(font "Arial" ))
+		(line (pt 232 96)(pt 216 96)(line_width 3))
+	)
+	(port
+		(pt 232 112)
+		(output)
+		(text "vga_b[3..0]" (rect 0 0 62 12)(font "Arial" ))
+		(text "vga_b[3..0]" (rect 159 107 221 119)(font "Arial" ))
+		(line (pt 232 112)(pt 216 112)(line_width 3))
+	)
+	(drawing
+		(rectangle (rect 16 16 216 192))
+	)
+)
 (connector
 	(pt 840 272)
 	(pt 856 272)
@@ -751,40 +751,6 @@ applicable agreement for further details.
 	(pt 1184 288)
 )
 (connector
-	(pt 1808 256)
-	(pt 1832 256)
-)
-(connector
-	(pt 1800 280)
-	(pt 1848 280)
-	(bus)
-)
-(connector
-	(pt 1792 304)
-	(pt 1864 304)
-	(bus)
-)
-(connector
-	(pt 1784 328)
-	(pt 1888 328)
-	(bus)
-)
-(connector
-	(pt 2080 432)
-	(pt 1168 432)
-	(bus)
-)
-(connector
-	(pt 1168 432)
-	(pt 1168 304)
-	(bus)
-)
-(connector
-	(pt 1168 304)
-	(pt 1184 304)
-	(bus)
-)
-(connector
 	(pt 1184 256)
 	(pt 1160 256)
 )
@@ -811,145 +777,6 @@ applicable agreement for further details.
 (connector
 	(pt 536 296)
 	(pt 560 296)
-)
-(connector
-	(pt 1528 216)
-	(pt 1536 216)
-)
-(connector
-	(pt 1528 240)
-	(pt 1528 248)
-	(bus)
-)
-(connector
-	(pt 1464 240)
-	(pt 1528 240)
-	(bus)
-)
-(connector
-	(pt 1528 248)
-	(pt 1536 248)
-	(bus)
-)
-(connector
-	(pt 1520 256)
-	(pt 1520 264)
-)
-(connector
-	(pt 1464 256)
-	(pt 1520 256)
-)
-(connector
-	(pt 1520 264)
-	(pt 1536 264)
-)
-(connector
-	(pt 1512 272)
-	(pt 1512 280)
-	(bus)
-)
-(connector
-	(pt 1464 272)
-	(pt 1512 272)
-	(bus)
-)
-(connector
-	(pt 1512 280)
-	(pt 1536 280)
-	(bus)
-)
-(connector
-	(pt 1504 296)
-	(pt 1536 296)
-	(bus)
-)
-(connector
-	(pt 1496 304)
-	(pt 1496 312)
-)
-(connector
-	(pt 1464 304)
-	(pt 1496 304)
-)
-(connector
-	(pt 1496 312)
-	(pt 1536 312)
-)
-(connector
-	(pt 1488 328)
-	(pt 1536 328)
-	(bus)
-)
-(connector
-	(pt 1480 336)
-	(pt 1480 344)
-	(bus)
-)
-(connector
-	(pt 1464 336)
-	(pt 1480 336)
-	(bus)
-)
-(connector
-	(pt 1480 344)
-	(pt 1536 344)
-	(bus)
-)
-(connector
-	(pt 1808 248)
-	(pt 1768 248)
-)
-(connector
-	(pt 1808 256)
-	(pt 1808 248)
-)
-(connector
-	(pt 1800 264)
-	(pt 1768 264)
-	(bus)
-)
-(connector
-	(pt 1800 280)
-	(pt 1800 264)
-	(bus)
-)
-(connector
-	(pt 1792 280)
-	(pt 1768 280)
-	(bus)
-)
-(connector
-	(pt 1792 304)
-	(pt 1792 280)
-	(bus)
-)
-(connector
-	(pt 1784 296)
-	(pt 1768 296)
-	(bus)
-)
-(connector
-	(pt 1784 328)
-	(pt 1784 296)
-	(bus)
-)
-(connector
-	(pt 2080 216)
-	(pt 1768 216)
-	(bus)
-)
-(connector
-	(pt 2080 432)
-	(pt 2080 216)
-	(bus)
-)
-(connector
-	(pt 1512 232)
-	(pt 1536 232)
-)
-(connector
-	(pt 1768 232)
-	(pt 1816 232)
 )
 (connector
 	(pt 1176 512)
@@ -1068,16 +895,6 @@ applicable agreement for further details.
 	(pt 856 240)
 )
 (connector
-	(pt 1464 288)
-	(pt 1504 288)
-	(bus)
-)
-(connector
-	(pt 1464 320)
-	(pt 1488 320)
-	(bus)
-)
-(connector
 	(pt 1888 64)
 	(pt 1832 64)
 )
@@ -1126,22 +943,6 @@ applicable agreement for further details.
 	(pt 1664 64)
 )
 (connector
-	(pt 1528 32)
-	(pt 1528 184)
-)
-(connector
-	(pt 1528 184)
-	(pt 1528 216)
-)
-(connector
-	(pt 1512 48)
-	(pt 1512 200)
-)
-(connector
-	(pt 1512 200)
-	(pt 1512 232)
-)
-(connector
 	(pt 1472 56)
 	(pt 1656 56)
 )
@@ -1151,29 +952,225 @@ applicable agreement for further details.
 	(bus)
 )
 (connector
-	(pt 1504 80)
-	(pt 1504 288)
-	(bus)
-)
-(connector
-	(pt 1504 288)
-	(pt 1504 296)
-	(bus)
-)
-(connector
 	(pt 1488 96)
 	(pt 1664 96)
 	(bus)
 )
 (connector
+	(pt 1464 320)
+	(pt 1488 320)
+	(bus)
+)
+(connector
+	(pt 1464 336)
+	(pt 1472 336)
+	(bus)
+)
+(connector
+	(pt 1504 80)
+	(pt 1504 288)
+	(bus)
+)
+(connector
+	(pt 1816 232)
+	(pt 1800 232)
+)
+(connector
+	(pt 1800 232)
+	(pt 1800 256)
+)
+(connector
+	(pt 1768 256)
+	(pt 1800 256)
+)
+(connector
+	(pt 1768 240)
+	(pt 1776 240)
+	(bus)
+)
+(connector
+	(pt 1776 160)
+	(pt 1776 240)
+	(bus)
+)
+(connector
+	(pt 1776 160)
+	(pt 1136 160)
+	(bus)
+)
+(connector
+	(pt 1136 160)
+	(pt 1136 304)
+	(bus)
+)
+(connector
+	(pt 1136 304)
+	(pt 1184 304)
+	(bus)
+)
+(connector
+	(pt 1536 256)
+	(pt 1512 256)
+)
+(connector
+	(pt 1512 48)
+	(pt 1512 200)
+)
+(connector
+	(pt 1512 200)
+	(pt 1512 256)
+)
+(connector
+	(pt 1464 240)
+	(pt 1520 240)
+	(bus)
+)
+(connector
+	(pt 1520 240)
+	(pt 1520 272)
+	(bus)
+)
+(connector
+	(pt 1520 272)
+	(pt 1536 272)
+	(bus)
+)
+(connector
+	(pt 1464 256)
+	(pt 1496 256)
+)
+(connector
+	(pt 1496 256)
+	(pt 1496 280)
+)
+(connector
+	(pt 1496 280)
+	(pt 1528 280)
+)
+(connector
+	(pt 1528 280)
+	(pt 1528 288)
+)
+(connector
+	(pt 1528 288)
+	(pt 1536 288)
+)
+(connector
+	(pt 1464 272)
+	(pt 1512 272)
+	(bus)
+)
+(connector
+	(pt 1512 272)
+	(pt 1512 304)
+	(bus)
+)
+(connector
+	(pt 1512 304)
+	(pt 1536 304)
+	(bus)
+)
+(connector
+	(pt 1504 304)
+	(pt 1504 336)
+)
+(connector
+	(pt 1464 304)
+	(pt 1504 304)
+)
+(connector
+	(pt 1504 336)
+	(pt 1536 336)
+)
+(connector
+	(pt 1472 336)
+	(pt 1472 368)
+	(bus)
+)
+(connector
+	(pt 1472 368)
+	(pt 1536 368)
+	(bus)
+)
+(connector
+	(pt 1536 352)
+	(pt 1488 352)
+	(bus)
+)
+(connector
 	(pt 1488 96)
 	(pt 1488 320)
 	(bus)
 )
 (connector
 	(pt 1488 320)
-	(pt 1488 328)
+	(pt 1488 352)
 	(bus)
+)
+(connector
+	(pt 1536 320)
+	(pt 1496 320)
+	(bus)
+)
+(connector
+	(pt 1496 320)
+	(pt 1496 288)
+	(bus)
+)
+(connector
+	(pt 1464 288)
+	(pt 1496 288)
+	(bus)
+)
+(connector
+	(pt 1496 288)
+	(pt 1504 288)
+	(bus)
+)
+(connector
+	(pt 1888 328)
+	(pt 1768 328)
+	(bus)
+)
+(connector
+	(pt 1768 328)
+	(pt 1768 320)
+	(bus)
+)
+(connector
+	(pt 1768 304)
+	(pt 1864 304)
+	(bus)
+)
+(connector
+	(pt 1768 288)
+	(pt 1848 288)
+	(bus)
+)
+(connector
+	(pt 1848 288)
+	(pt 1848 280)
+	(bus)
+)
+(connector
+	(pt 1768 272)
+	(pt 1832 272)
+)
+(connector
+	(pt 1832 272)
+	(pt 1832 256)
+)
+(connector
+	(pt 1536 240)
+	(pt 1528 240)
+)
+(connector
+	(pt 1528 32)
+	(pt 1528 184)
+)
+(connector
+	(pt 1528 184)
+	(pt 1528 240)
 )
 (junction (pt 1168 184))
 (junction (pt 1160 200))
@@ -1184,7 +1181,7 @@ applicable agreement for further details.
 (junction (pt 1112 256))
 (junction (pt 560 296))
 (junction (pt 576 240))
-(junction (pt 1528 184))
 (junction (pt 1512 200))
-(junction (pt 1504 288))
 (junction (pt 1488 320))
+(junction (pt 1496 288))
+(junction (pt 1528 184))
